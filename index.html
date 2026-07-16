@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ГлавМех в Санкт-Петербурге: ремонт грузовиков, прицепов и спецтехники. Диагностика, сварочные работы, двигатель, сцепление, электрика, пневмосистема, ходовая и тормозная система.">
+  <title>ГлавМех - ремонт грузовиков и спецтехники в Шушарах</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --black: #0f1113;
+      --black-2: #171a1d;
+      --steel: #2b3035;
+      --paper: #f3f2ee;
+      --white: #ffffff;
+      --muted: #aeb5ba;
+      --line: rgba(255,255,255,.15);
+      --line-dark: #d7d6d1;
+      --accent: #6f767d;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; color: var(--paper); background: var(--black); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
+    .header { position: absolute; inset: 0 0 auto; z-index: 3; border-bottom: 1px solid var(--line); }
+    .header__inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 13px; font-size: 22px; font-weight: 900; }
+    .brand__mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.7); font-size: 13px; letter-spacing: .03em; }
+    .nav { display: flex; gap: 24px; color: #d9dcdd; font-size: 14px; font-weight: 800; }
+    .phone { font-weight: 900; white-space: nowrap; }
+    .hero { position: relative; min-height: 720px; display: flex; align-items: end; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 78% 30%, rgba(120,130,140,.28), transparent 32%), linear-gradient(135deg, #111417 0%, #22272c 52%, #090b0d 100%); }
+    .hero__image { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(.58) contrast(1.06); }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 56px 56px; opacity: .5; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,10,11,.78), rgba(8,10,11,.45) 55%, rgba(8,10,11,.68)); }
+    .hero__content { padding: 150px 0 84px; }
+    .kicker { margin: 0 0 18px; color: #d8dcde; font-size: 13px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 800px; margin-bottom: 24px; font-size: clamp(44px, 6vw, 82px); line-height: .98; letter-spacing: 0; }
+    .lead { max-width: 640px; margin-bottom: 34px; color: #e4e6e7; font-size: clamp(18px, 2vw, 22px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { min-height: 56px; display: inline-flex; align-items: center; justify-content: center; padding: 13px 25px; border: 1px solid var(--white); font-weight: 900; transition: background .18s ease, color .18s ease; }
+    .btn--light { color: var(--black); background: var(--white); }
+    .btn--light:hover { background: #dfe2e3; }
+    .btn--line:hover { color: var(--black); background: var(--white); }
+    .facts { color: var(--black); background: var(--paper); }
+    .facts__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { min-height: 142px; padding: 27px 24px; border-right: 1px solid var(--line-dark); }
+    .fact:last-child { border-right: 0; }
+    .fact span { display: block; margin-bottom: 12px; color: #697176; font-size: 12px; font-weight: 900; letter-spacing: .08em; }
+    .fact strong { display: block; max-width: 220px; font-size: 18px; line-height: 1.18; }
+    .section { padding: 106px 0; }
+    .section--paper { color: var(--black); background: var(--paper); }
+    .section--soft { background: var(--black-2); }
+    .label { margin-bottom: 14px; color: #7d858a; font-size: 12px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .heading { max-width: 780px; margin-bottom: 24px; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.04; }
+    .copy { max-width: 680px; margin: 0; color: #747d82; font-size: 18px; }
+    .copy--dark { color: #b8bec1; }
+    .split { display: grid; grid-template-columns: minmax(0,.95fr) minmax(340px,1.05fr); gap: 72px; align-items: center; }
+    .visual { position: relative; min-height: 500px; display: grid; align-content: end; overflow: hidden; padding: 28px; color: var(--paper); background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)), repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 46px), #242a2f; }
+    .visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) contrast(1.04); }
+    .visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,10,11,.72), rgba(8,10,11,.14)); }
+    .visual span, .visual strong { position: relative; z-index: 1; }
+    .visual span { color: #b8bec1; font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .visual strong { max-width: 360px; margin-top: 10px; font-size: 34px; line-height: 1.05; }
+    .point-list { display: grid; gap: 0; margin: 36px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-dark); }
+    .point-list li { position: relative; padding: 17px 0 17px 29px; border-bottom: 1px solid var(--line-dark); font-weight: 800; }
+    .point-list li::before { content: ""; position: absolute; left: 0; top: 25px; width: 10px; height: 10px; background: var(--black); }
+    .services-head { display: grid; grid-template-columns: 1fr minmax(280px,.7fr); gap: 40px; align-items: end; margin-bottom: 42px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .service-card { min-height: 250px; padding: 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service-card span { display: inline-block; margin-bottom: 42px; color: #8f999e; font-size: 13px; font-weight: 900; }
+    .service-card h3 { margin-bottom: 12px; font-size: 25px; line-height: 1.1; }
+    .service-card p { margin: 0; color: #b8bec1; }
+    .bands { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .band { position: relative; min-height: 310px; padding: 28px; display: grid; align-content: end; overflow: hidden; background: linear-gradient(145deg, #242a2f, #121518); border: 1px solid var(--line); }
+    .band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82) contrast(1.03); transition: transform .22s ease, filter .22s ease; }
+    .band--photo:hover img { transform: scale(1.025); filter: brightness(.88) contrast(1.04); }
+    .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,10,11,.72), rgba(8,10,11,.08)); }
+    .band > div, .band h3, .band p { position: relative; z-index: 1; }
+    .band h3 { font-size: 27px; margin-bottom: 10px; }
+    .band p { margin: 0; color: #b8bec1; }
+    .details { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; align-items: start; }
+    .detail { padding: 30px; border: 1px solid var(--line); }
+    .detail h3 { margin-bottom: 20px; font-size: 25px; }
+    .detail ul { margin: 0; padding: 0; list-style: none; color: #c8cdcf; }
+    .detail li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .detail li:first-child { border-top: 0; padding-top: 0; }
+    .detail--wide ul { columns: 2; column-gap: 32px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .chips span { padding: 9px 12px; color: #1b1e21; background: #fff; border: 1px solid #d7d6d1; font-weight: 800; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+    .review-card { min-height: 185px; padding: 26px; border: 1px solid var(--line-dark); background: #fff; }
+    .review-card p { margin: 0; color: #252a2f; font-size: 18px; font-weight: 800; line-height: 1.35; }
+    .cta { padding: 78px 0; color: var(--black); background: #d9dcdd; }
+    .cta__inner { display: flex; align-items: end; justify-content: space-between; gap: 38px; }
+    .cta .heading { max-width: 660px; margin-bottom: 0; }
+    .cta .btn { border-color: var(--black); }
+    .cta .btn--dark { color: var(--white); background: var(--black); }
+    .request { padding: 102px 0; }
+    .request__grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 78px; align-items: start; }
+    .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: grid; gap: 8px; }
+    .field--full { grid-column: 1 / -1; }
+    .field label { color: #bec4c7; font-size: 13px; font-weight: 900; }
+    .field input, .field textarea { width: 100%; border: 1px solid #555d62; border-radius: 0; outline: 0; padding: 15px; color: var(--white); background: transparent; }
+    .field input { min-height: 54px; }
+    .field textarea { min-height: 126px; resize: vertical; }
+    .form__bottom { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+    .form-note, .status { margin: 0; color: #aeb5ba; font-size: 13px; }
+    .status { min-height: 20px; margin-top: 12px; }
+    .contacts { color: var(--black); background: var(--paper); }
+    .contacts__grid { display: grid; grid-template-columns: minmax(330px,.82fr) minmax(0,1.18fr); gap: 55px; }
+    .contact-list { display: grid; margin-top: 32px; }
+    .contact { padding: 17px 0; border-top: 1px solid #cfd0cc; }
+    .contact span { display: block; margin-bottom: 5px; color: #737b80; font-size: 12px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+    .contact strong, .contact a { display: block; max-width: 470px; font-size: 18px; font-weight: 900; line-height: 1.3; }
+    .route { margin-top: 24px; color: var(--white); border-color: var(--black); background: var(--black); }
+    .map iframe { display: block; width: 100%; min-height: 500px; border: 0; background: #d3d5d3; }
+    .footer { padding: 28px 0; color: #9da5a9; background: #080a0b; font-size: 14px; }
+    .footer__inner { display: flex; justify-content: space-between; gap: 22px; }
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .facts__grid { grid-template-columns: repeat(2,1fr); }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line-dark); }
+      .split, .request__grid, .contacts__grid, .details { grid-template-columns: 1fr; gap: 44px; }
+      .service-grid { grid-template-columns: repeat(2,1fr); }
+      .review-grid { grid-template-columns: 1fr; }
+      .services-head, .cta__inner { display: grid; grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(calc(100% - 32px), var(--max)); }
+      .header__inner { min-height: 68px; }
+      .brand { font-size: 18px; }
+      .brand__mark { width: 32px; height: 32px; }
+      .phone { font-size: 13px; }
+      .hero { min-height: 650px; }
+      .hero::after { display: none; }
+      .hero__content { padding: 118px 0 48px; }
+      h1 { font-size: 42px; }
+      .lead { font-size: 17px; }
+      .actions, .facts__grid, .service-grid, .form__grid, .bands { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .fact { min-height: auto; border-right: 0; border-bottom: 1px solid var(--line-dark); }
+      .fact:last-child { border-bottom: 0; }
+      .section, .request { padding: 70px 0; }
+      .heading { font-size: 36px; }
+      .visual { min-height: 310px; }
+      .service-card { min-height: auto; padding: 25px 20px; }
+      .service-card span { margin-bottom: 28px; }
+      .detail--wide ul { columns: 1; }
+      .form__bottom { align-items: stretch; flex-direction: column; }
+      .map iframe { min-height: 350px; }
+      .footer__inner { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="ГлавМех"><span class="brand__mark">ГМ</span><span>ГлавМех</span></a>
+      <nav class="nav" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#about">О сервисе</a><a href="#request">Заявка</a><a href="#contacts">Контакты</a></nav>
+      <a class="phone" href="tel:+79523657371">+7 (952) 365-73-71</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__image" src="images/glavmekh-hero.webp" alt="Грузовой автомобиль в ремзоне" aria-hidden="true">
+      <div class="container hero__content">
+        <p class="kicker">Санкт-Петербург, Шушары</p>
+        <h1 id="hero-title">Ремонт грузовиков и спецтехники в Шушарах</h1>
+        <p class="lead">Диагностика, обслуживание и ремонт коммерческого транспорта. Работаем с грузовыми автомобилями, прицепами и техникой разных марок.</p>
+        <div class="actions"><a class="btn btn--light" href="tel:+79523657371">Позвонить</a><a class="btn btn--line" href="#request">Оставить заявку</a></div>
+      </div>
+    </section>
+    <section class="facts" aria-label="Ключевые факты"><div class="container facts__grid">
+        <div class="fact"><span>01</span><strong>Здесь будут преимущества вашей компании</strong></div></div></section>
+    <section class="section section--paper" id="about">
+      <div class="container split">
+        <div class="visual"><img src="images/glavmekh-remzona.webp" alt="Ремонт грузового автомобиля" loading="lazy"><span>Ремзона</span><strong>Работаем с грузовым транспортом, прицепами и спецтехникой</strong></div>
+        <div><p class="label">О сервисе</p><h2 class="heading">Грузовой сервис для техники, которая должна выходить на линию</h2><p class="copy">Мы помогаем определить причину неисправности, подобрать понятное решение и выполнить ремонт без навязывания лишних работ.</p><ul class="point-list"><li>Ремонт грузовиков и прицепов</li>
+<li>Работа со спецтехникой</li>
+<li>Сварочные работы</li>
+<li>Наличный и безналичный расчёт</li></ul></div>
+      </div>
+    </section>
+    <section class="section section--soft" id="services">
+      <div class="container">
+        <div class="services-head"><div><p class="label">Основные направления</p><h2 class="heading">Основные работы по ремонту и обслуживанию</h2></div><p class="copy copy--dark">Выполняем базовое сервисное обслуживание, ремонт прицепов, сварочные работы и восстановление рабочих узлов. Перед ремонтом уточняем задачу и согласуем объём работ.</p></div>
+        <div class="service-grid">
+        <article class="service-card">
+          <span>01</span>
+          <h3>Диагностика</h3>
+          <p>Проверяем автомобиль, находим причину неисправности и объясняем, какие работы нужны в первую очередь.</p>
+        </article>
+
+        <article class="service-card">
+          <span>02</span>
+          <h3>Двигатель и сцепление</h3>
+          <p>Работаем с основными узлами, которые влияют на тягу, запуск, расход и стабильность автомобиля в рейсе.</p>
+        </article>
+
+        <article class="service-card">
+          <span>03</span>
+          <h3>Ходовая и тормоза</h3>
+          <p>Ремонтируем элементы подвески, рулевого управления, тормозной системы и пневмосистемы.</p>
+        </article>
+
+        <article class="service-card">
+          <span>04</span>
+          <h3>Электрика и обслуживание</h3>
+          <p>Выполняем ремонт автоэлектрики, замену масла, обслуживание выхлопной системы и плановые работы.</p>
+        </article></div>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container">
+        <p class="label">Работы</p>
+        <h2 class="heading">Ремонт узлов, диагностика и обслуживание техники</h2>
+        <div class="bands">
+          
+          <article class="band band--photo"><img src="images/glavmekh-hero.webp" alt="Грузовой автомобиль в ремзоне" loading="lazy"><div><h3>Ремзона</h3><p>Принимаем грузовой транспорт, уточняем задачу и согласуем порядок ремонта.</p></div></article>
+
+          <article class="band band--photo"><img src="images/glavmekh-remzona.webp" alt="Ремонт грузового автомобиля в сервисе" loading="lazy"><div><h3>Ремонт узлов</h3><p>Работаем с основными системами автомобиля, которые влияют на безопасность и выход на линию.</p></div></article>
+
+          <article class="band band--photo"><img src="images/glavmekh-diagnostika.webp" alt="Диагностика грузового автомобиля" loading="lazy"><div><h3>Диагностика</h3><p>Проверяем технику перед ремонтом и определяем приоритет работ.</p></div></article>
+
+          <article class="band band--photo"><img src="images/glavmekh-pricep.webp" alt="Ремонт прицепа и ходовой части" loading="lazy"><div><h3>Прицепы</h3><p>Выполняем ремонт прицепов, ходовой части и связанных рабочих узлов.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section--paper">
+      <div class="container">
+        <p class="label">Техника и условия</p>
+        <h2 class="heading">Принимаем грузовые автомобили популярных марок</h2>
+        <p class="copy">Работаем с MAN, Mercedes-Benz, Volvo, Scania, DAF, Renault, Iveco, Sitrak, Howo, FAW, КамАЗ, ГАЗон NEXT, Tonar, Grunwald и другой коммерческой техникой.</p>
+        <div class="chips"><span>MAN</span>
+<span>Mercedes-Benz</span>
+<span>Volvo</span>
+<span>Scania</span>
+<span>DAF</span>
+<span>Renault</span>
+<span>Iveco</span>
+<span>Sitrak</span>
+<span>Howo</span>
+<span>FAW</span>
+<span>КамАЗ</span>
+<span>ГАЗон NEXT</span></div>
+        <div class="chips"><span>наличный расчёт</span>
+<span>безналичная оплата</span>
+<span>запись по телефону</span></div>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container">
+        <p class="label">Подробно</p>
+        <h2 class="heading">Когда стоит обратиться</h2>
+        <div class="details"><article class="detail"><h3>Ситуации</h3><ul><li>нужна диагностика перед рейсом</li>
+<li>появились ошибки или нестабильная работа</li>
+<li>есть проблемы со сцеплением или двигателем</li>
+<li>требуется ремонт ходовой или тормозной системы</li>
+<li>нужны сварочные работы по прицепу или технике</li></ul></article><article class="detail detail--wide"><h3>Виды работ</h3><ul><li>компьютерная диагностика</li>
+<li>ремонт сцепления</li>
+<li>ремонт двигателя</li>
+<li>ремонт автоэлектрики</li>
+<li>ремонт пневмосистемы</li>
+<li>ремонт ходовой части</li>
+<li>ремонт тормозной системы</li>
+<li>ремонт выхлопной системы</li>
+<li>замена масла</li>
+<li>сварочные работы</li></ul></article></div>
+      </div>
+    </section>
+    <section class="cta"><div class="container cta__inner"><div><p class="label">Быстрый контакт</p><h2 class="heading">Нужен ремонт или диагностика перед рейсом?</h2></div><div class="actions"><a class="btn btn--dark" href="tel:+79523657371">Позвонить</a><a class="btn" href="#request">Оставить заявку</a></div></div></section>
+    <section class="request" id="request">
+      <div class="container request__grid"><div><p class="label">Заявка</p><h2 class="heading">Бесплатная консультация</h2><p class="copy copy--dark">Оставьте телефон и коротко опишите задачу. Мастер свяжется с вами, уточнит детали и подскажет, с чего начать.</p></div>
+      <form class="form" id="leadForm"><div class="form__grid"><div class="field"><label for="name">Имя</label><input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name"></div><div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></div><div class="field field--full"><label for="vehicle">Техника</label><input id="vehicle" name="vehicle" type="text" placeholder="Например: тягач, грузовик, прицеп, спецтехника"></div><div class="field field--full"><label for="problem">Описание задачи</label><textarea id="problem" name="problem" placeholder="Что нужно сделать: диагностика, ходовая, сцепление, двигатель, электрика или другое"></textarea></div></div><div class="form__bottom"><button class="btn btn--light" type="submit">Получить консультацию</button></div><p class="status" id="formStatus" role="status" aria-live="polite"></p></form></div>
+    </section>
+    <section class="section contacts" id="contacts"><div class="container contacts__grid"><div><p class="label">Контакты</p><h2 class="heading">ГлавМех</h2><div class="contact-list"><div class="contact"><span>Телефоны</span><a href="tel:+79523657371">+7 (952) 365-73-71</a></div><div class="contact"><span>Адрес</span><strong>Санкт-Петербург, Пушкинский район, посёлок Шушары, территория Бадаевское Отделение</strong></div></div><a class="btn route" id="routeButton" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~59.806492%2C30.394692&amp;rtt=auto&amp;ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D209312752997&amp;z=17" data-latitude="59.806492" data-longitude="30.394692" data-org-id="209312752997">Построить маршрут</a></div><div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=30.394692%2C59.806492&z=16&pt=30.394692%2C59.806492,pm2rdm" loading="lazy" allowfullscreen title="Карта проезда"></iframe></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer__inner"><span>© 2026 ГлавМех</span><span>Санкт-Петербург, Пушкинский район, посёлок Шушары, территория Бадаевское Отделение</span></div></footer>
+  <script>
+    const form = document.querySelector("#leadForm");
+    const status = document.querySelector("#formStatus");
+    const phoneInput = document.querySelector("#phone");
+    const routeButton = document.querySelector("#routeButton");
+    phoneInput.addEventListener("input", () => { phoneInput.value = phoneInput.value.replace(/[^\d+()\-\s]/g, ""); });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const phoneValue = phoneInput.value.trim();
+      if (phoneValue.length < 7) { status.textContent = "Укажите телефон, чтобы мастер мог связаться с вами."; phoneInput.focus(); return; }
+      const data = new FormData(form);
+      const subject = encodeURIComponent("Заявка с сайта ГлавМех");
+      const body = encodeURIComponent(["Имя: " + (data.get("name") || ""), "Телефон: " + (data.get("phone") || ""), "Техника" + ": " + (data.get("vehicle") || ""), "Задача: " + (data.get("problem") || "")].join("\n"));
+      const targetEmail = "";
+      if (!targetEmail) { status.textContent = "Спасибо. Для быстрой консультации позвоните по телефону, указанному на сайте."; return; }
+      window.location.href = "mailto:" + targetEmail + "?subject=" + subject + "&body=" + body;
+      status.textContent = "Откроется почтовая программа для отправки заявки.";
+    });
+    routeButton.addEventListener("click", (event) => {
+      if (!navigator.geolocation || !routeButton.dataset.latitude || !routeButton.dataset.longitude) return;
+      event.preventDefault();
+      const fallbackUrl = routeButton.href;
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const context = routeButton.dataset.orgId ? "&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D" + routeButton.dataset.orgId : "";
+          window.location.href = "https://yandex.ru/maps/?mode=routes&rtext=" + position.coords.latitude + "%2C" + position.coords.longitude + "~" + routeButton.dataset.latitude + "%2C" + routeButton.dataset.longitude + "&rtt=auto" + context + "&z=17";
+        },
+        () => { window.location.href = fallbackUrl; },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    });
+  </script>
+</body>
+</html>
